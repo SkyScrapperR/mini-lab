@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Perkalian</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 420px; margin: 2rem auto; padding: 0 1rem; text-align: center; }
+  #soal { font-size: 3rem; margin: 1.5rem 0; }
+  input, select, button { font-size: 1.2rem; padding: .5rem; margin: .25rem; }
+  input { width: 6rem; text-align: center; }
+  #umpanBalik { min-height: 1.5rem; font-weight: bold; }
+  .benar { color: #1a7f37; } .salah { color: #c62828; }
+</style>
+</head>
+<body>
+<h1>Latihan Perkalian</h1>
+<div id="menu">
+  <label>Tabel sampai: <select id="maks"></select></label><br>
+  <label>Jumlah soal: <select id="jumlah"><option>5</option><option selected>10</option><option>20</option></select></label><br>
+  <button id="mulai">Mulai</button>
+</div>
+<div id="main" hidden>
+  <div id="info"></div>
+  <div id="soal"></div>
+  <form id="form"><input id="jawab" type="number" inputmode="numeric" autocomplete="off" required><button>Jawab</button></form>
+  <div id="umpanBalik"></div>
+</div>
+<div id="hasil" hidden></div>
+<script>
+// Membuat soal acak a x b dengan a, b dalam rentang 2..maks
+function buatSoal(n, maks) {
+  const soal = [];
+  for (let i = 0; i < n; i++) {
+    soal.push([2 + Math.floor(Math.random() * (maks - 1)), 2 + Math.floor(Math.random() * (maks - 1))]);
+  }
+  return soal;
+}
+const $ = id => document.getElementById(id);
+for (let i = 5; i <= 12; i++) $("maks").add(new Option(i, i, false, i === 10));
+let soal, idx, skor, salah, t0;
+
+$("mulai").onclick = () => {
+  soal = buatSoal(+$("jumlah").value, +$("maks").value);
+  idx = 0; skor = 0; salah = []; t0 = Date.now();
+  $("menu").hidden = true; $("hasil").hidden = true; $("main").hidden = false;
+  tampil();
+};
+function tampil() {
+  $("info").textContent = `Soal ${idx + 1} dari ${soal.length}`;
+  $("soal").textContent = `${soal[idx][0]} × ${soal[idx][1]} = ?`;
+  $("jawab").value = ""; $("jawab").focus();
+}
+$("form").onsubmit = e => {
+  e.preventDefault();
+  const [a, b] = soal[idx];
+  if (+$("jawab").value === a * b) { skor++; umpan("Benar!", "benar"); }
+  else { salah.push(`${a} × ${b} = ${a * b}`); umpan(`Salah. Jawaban: ${a * b}`, "salah"); }
+  idx++;
+  if (idx < soal.length) tampil(); else selesai();
+};
+function umpan(teks, kelas) { $("umpanBalik").textContent = teks; $("umpanBalik").className = kelas; }
+function selesai() {
+  const detik = Math.round((Date.now() - t0) / 1000);
+  $("main").hidden = true; $("hasil").hidden = false;
+  $("hasil").innerHTML = `<h2>Skor: ${skor} / ${soal.length}</h2><p>Waktu: ${detik} detik</p>` +
+    (salah.length ? `<p>Perlu diulang:</p><p>${salah.join("<br>")}</p>` : "<p>Sempurna! 🎉</p>") +
+    `<button onclick="location.reload()">Main lagi</button>`;
+}
+</script>
+</body>
+</html>
