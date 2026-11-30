@@ -18,3 +18,4 @@ Satu proyek mini baru setiap hari.
 | 2026-11-27 | [fpb-kpk](2026-11-27-fpb-kpk) | Menghitung FPB dan KPK beserta langkah faktorisasi prima untuk belajar matematika SD. |
 | 2026-11-28 | [angka-romawi](2026-11-28-angka-romawi) | Mengubah bilangan biasa ke angka Romawi dan sebaliknya, lengkap dengan validasi penulisan baku. |
 | 2026-11-29 | [latihan-perkalian](2026-11-29-latihan-perkalian) | Kuis perkalian interaktif satu file HTML dengan skor, waktu, dan daftar soal yang salah. |
+| 2026-11-30 | [saringan-eratosthenes](2026-11-30-saringan-eratosthenes) | Mencari bilangan prima dengan saringan Eratosthenes lengkap dengan langkah, grid, dan faktorisasi prima. |
