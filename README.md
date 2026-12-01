@@ -19,3 +19,4 @@ Satu proyek mini baru setiap hari.
 | 2026-11-28 | [angka-romawi](2026-11-28-angka-romawi) | Mengubah bilangan biasa ke angka Romawi dan sebaliknya, lengkap dengan validasi penulisan baku. |
 | 2026-11-29 | [latihan-perkalian](2026-11-29-latihan-perkalian) | Kuis perkalian interaktif satu file HTML dengan skor, waktu, dan daftar soal yang salah. |
 | 2026-11-30 | [saringan-eratosthenes](2026-11-30-saringan-eratosthenes) | Mencari bilangan prima dengan saringan Eratosthenes lengkap dengan langkah, grid, dan faktorisasi prima. |
+| 2026-12-01 | [konverter-basis](2026-12-01-konverter-basis) | Mengubah bilangan antar basis 2-16 (biner, oktal, heksa) lengkap dengan langkah pembagian. |
