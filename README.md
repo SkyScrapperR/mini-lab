@@ -20,3 +20,4 @@ Satu proyek mini baru setiap hari.
 | 2026-11-29 | [latihan-perkalian](2026-11-29-latihan-perkalian) | Kuis perkalian interaktif satu file HTML dengan skor, waktu, dan daftar soal yang salah. |
 | 2026-11-30 | [saringan-eratosthenes](2026-11-30-saringan-eratosthenes) | Mencari bilangan prima dengan saringan Eratosthenes lengkap dengan langkah, grid, dan faktorisasi prima. |
 | 2026-12-01 | [konverter-basis](2026-12-01-konverter-basis) | Mengubah bilangan antar basis 2-16 (biner, oktal, heksa) lengkap dengan langkah pembagian. |
+| 2026-12-02 | [statistik-data](2026-12-02-statistik-data) | Menghitung rata-rata, median, modus, dan jangkauan data beserta diagram batang teks. |
